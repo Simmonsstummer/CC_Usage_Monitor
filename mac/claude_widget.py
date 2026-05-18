@@ -472,7 +472,7 @@ class ClaudeWidget:
             threading.Thread(target=lambda: setattr(self, "api", fetch_api_data()), daemon=True).start()
         def quit_(icon, item): icon.stop(); self.root.after(0, self._quit)
         icon = pystray.Icon(
-            "CCUsageMonitor",
+            "ClaudeWidget",
             _make_tray_icon(0.0, C_GREEN),
             "CC Usage Monitor",
             menu=pystray.Menu(
