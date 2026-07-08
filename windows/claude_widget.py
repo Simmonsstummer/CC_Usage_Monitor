@@ -63,9 +63,21 @@ def pct_color(pct):
     return C_RED
 
 # ── Official source: Anthropic API headers ────────────────────────────────────
+def _load_credentials():
+    if CREDS_PATH.exists():
+        return json.loads(CREDS_PATH.read_text())
+    if sys.platform == "darwin":
+        r = subprocess.run(
+            ["security", "find-generic-password", "-s", "Claude Code-credentials", "-w"],
+            capture_output=True, text=True, timeout=5,
+        )
+        if r.returncode == 0 and r.stdout.strip():
+            return json.loads(r.stdout.strip())
+    raise FileNotFoundError("Claude Code credentials not found (file or Keychain)")
+
 def fetch_api_data():
     try:
-        token = json.loads(CREDS_PATH.read_text())["claudeAiOauth"]["accessToken"]
+        token = _load_credentials()["claudeAiOauth"]["accessToken"]
         body  = json.dumps({
             "model": "claude-haiku-4-5-20251001",
             "max_tokens": 1,
